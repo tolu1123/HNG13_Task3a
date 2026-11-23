@@ -5,6 +5,7 @@ import YX1Earphones from "@/components/home/YX1Earphones";
 import ZX7SpeakerStore from "@/components/home/ZX7SpeakerStore";
 import ZX9SpeakerStore from "@/components/home/ZX9SpeakerStore";
 
+// ** //
 export default function Home() {
   return (
     <main className="w-full min-h-screen">
