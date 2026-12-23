@@ -1,7 +1,8 @@
 "use client";
 
 // import { useEffect, useState } from "react";
-import useCartStore from "@/hooks/useCartStore";
+import useCartStore, { useCartHydrated } from "@/hooks/useCartStore";
+import { formatNaira } from "@/lib/shop";
 
 import {
   Dialog,
@@ -22,21 +23,32 @@ import { CartItem } from "@/hooks/useCartStore";
 import Cart from "@/assets/carts.svg";
 
 function CartDialog() {
+  useCartHydrated();
   const items = useCartStore((state) => state.items);
   const total = useCartStore((state) => state.total);
   const clearCart = useCartStore((state) => state.clearCart);
+  // Two of one product count as two
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button className='bg-transparent hover:bg-transparent focus:bg-transparent p-0! flex justify-end'>
-          <Image src={Cart} alt='Cart' />
+          <span className='relative'>
+            <Image src={Cart} alt='Cart' />
+            {count > 0 && (
+              <span className='absolute -top-2.5 -right-2.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-orange px-1 text-[0.6875rem] leading-none font-bold tracking-normal text-white'>
+                {count > 99 ? "99+" : count}
+                <span className='sr-only'> in cart</span>
+              </span>
+            )}
+          </span>
         </Button>
       </DialogTrigger>
       <DialogContent className='sm:max-w-[425px] font-manrope'>
         <DialogHeader className='mt-7'>
           <div className='flex flex-row justify-between'>
             <DialogTitle>
-              Cart {items.length > 0 && `(${items.length})`}
+              Cart {count > 0 && `(${count})`}
             </DialogTitle>
             {items.length > 0 && (
               <p
@@ -63,7 +75,7 @@ function CartDialog() {
         {items.length > 0 && (
           <div className='flex justify-between items-center'>
             <p className='text-black/50'>Total</p>
-            <p className='font-bold text-[1.125rem]'>${total.toFixed(2)}</p>
+            <p className='font-bold text-[1.125rem]'>{formatNaira(total)}</p>
           </div>
         )}
         {items.length > 0 && (
@@ -99,7 +111,7 @@ function CartItemContainer({ item }: { item: CartItem }) {
         <div className=''>
           <p className='text-[0.9375rem]/[166.67%] font-bold'>{item.name}</p>
           <p className='text-black/50 text-[0.875rem]/[178.57%]'>
-            ${item.price.toFixed(2)}
+            {formatNaira(item.price)}
           </p>
         </div>
         <div className='flex items-center gap-2 bg-gray px-2 py-1'>

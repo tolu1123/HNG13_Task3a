@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { formatNaira } from "@/lib/shop";
 import { Product } from "@/lib/types";
 import AddToCartContainer from "./AddToCartContainer";
 
@@ -41,7 +42,7 @@ function ProductHero({ product }: { product: Product }) {
               {product.description}
             </p>
             <p className='uppercase font-bold tracking-[0.08038rem] text-[1.125rem] text-black mt-8 mb-[2.94rem]'>
-              {`$${product.price.toLocaleString()}`}
+              {formatNaira(product.price)}
             </p>
             <div className=''>
               <AddToCartContainer product={product}  />

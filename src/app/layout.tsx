@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import AppFooter from "@/components/AppFooter";
+import { Toaster } from "@/components/ui/sonner";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -26,6 +27,7 @@ export default function RootLayout({
         {/* <AppHeader /> */}
         {children}
         <AppFooter />
+        <Toaster theme="light" className="toaster group font-manrope!" />
       </body>
     </html>
   );

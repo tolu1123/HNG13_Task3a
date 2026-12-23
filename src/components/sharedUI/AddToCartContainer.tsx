@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { toast } from "sonner";
 import useCartStore from '@/hooks/useCartStore';
 import CounterButton from "@/components/sharedUI/CounterButton";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,7 @@ function AddToCartContainer({ product }: { product: Product}) {
       quantity,
     });
 
+    toast.success(`${quantity} x ${product.name} added to cart`);
     setQuantity(1);
   };
   return (

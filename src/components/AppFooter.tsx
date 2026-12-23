@@ -17,7 +17,7 @@ function AppFooter() {
             </Link>
           </div>
           <div className='flex flex-col sm:flex-row gap-4 sm:gap-[2.13rem] uppercase text-[0.8125rem]/[192.308%] tracking-[0.125rem] font-bold text-white'>
-            <Link href='/home' className='hover:text-orange'>
+            <Link href='/' className='hover:text-orange'>
               HOME
             </Link>
             <Link href='/headphones' className='hover:text-orange'>
@@ -38,7 +38,6 @@ function AppFooter() {
               Audiophile is an all in one stop to fulfill your audio needs.
               We&apos;re a small team of music lovers and sound specialists who
               are devoted to helping you get the most out of personal audio.
-              Come and visit our demo facility - we&apos;re open 7 days a week.
             </p>
           </div>
           <div className='col-span-1 order-3 lg:order-2 flex justify-center items-end sm:justify-end'>
@@ -56,7 +55,7 @@ function AppFooter() {
             </div>
           </div>
           <div className='col-span-1 order-2 lg:order-3'>
-            <p className='text-[0.9375rem]/[166.67%] text-white/50 font-bold'>Copyright 2021. All Rights Reserved</p>
+            <p className='text-[0.9375rem]/[166.67%] text-white/50 font-bold'>Copyright {new Date().getFullYear()}. All Rights Reserved</p>
           </div>
         </div>
       </div>

@@ -1,3 +1,6 @@
+// Any other address is a real 404
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [
     { category: "headphones" },

@@ -1,6 +1,9 @@
 import data from "@/assets/db.json";
 import type { Product } from "@/lib/types";
 
+// Any other address is a real 404
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const products = (data.data as Product[]);
 
